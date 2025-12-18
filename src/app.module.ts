@@ -6,6 +6,7 @@ import { DoctorsModule } from './doctors/doctors.module';
 import { PrescriptionModule } from './prescription/prescription.module';
 import { ConfigModule } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
+import { AuthModule } from './auth/auth.module';
 
 
 
@@ -13,7 +14,7 @@ import { MongooseModule } from '@nestjs/mongoose';
   imports: [
     ConfigModule.forRoot({isGlobal: true}),
     MongooseModule.forRoot(process.env.MONGO_URI),
-    AppointmentsModule, DoctorsModule, PrescriptionModule],
+    AuthModule,AppointmentsModule, DoctorsModule, PrescriptionModule, AuthModule],
   controllers: [AppController],
   providers: [AppService],
 })
